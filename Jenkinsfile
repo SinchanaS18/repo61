@@ -27,7 +27,14 @@ pipeline {
                     credentialsId: 'dockerhub_credentials',
                     usernameVariable: 'DOCKER_USER',
                     passwordVariable: 'DOCKER_PASS'
-                )]) {
+                )]) {{
+    powershell '''
+        Write-Host "Docker username: $env:DOCKER_USER"
+        Write-Host "Password received: $([bool]$env:DOCKER_PASS)"
+        Write-Host "Password length: $($env:DOCKER_PASS.Length)"
+    '''
+
+   
                     powershell '''
                         $env:DOCKER_PASS | docker login --username $env:DOCKER_USER --password-stdin
                         if ($LASTEXITCODE -ne 0) {

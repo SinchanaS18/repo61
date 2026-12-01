@@ -8,7 +8,7 @@ pipeline {
  stage('Checkout') {
  steps {
  git branch: 'main',
- url: 'https://github.com/SinchanaS18/repo61/new/main'
+ url: 'https://github.com/SinchanaS18/repo61/edit/main/Jenkinsfile'
  }
  }
    stage('Build Application') {
@@ -31,8 +31,7 @@ pipeline {
  passwordVariable: 'DOCKER_PASS'
  )
  ]) {
- bat 'docker login -u %DOCKER_USER% -p
-%DOCKER_PASS%'
+ bat 'echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin'
  bat 'docker push %DOCKER_IMAGE%:latest'
  bat 'docker logout'
    }

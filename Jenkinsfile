@@ -8,7 +8,7 @@ pipeline {
  stage('Checkout') {
  steps {
  git branch: 'main',
- url: 'https://github.com/SinchanaS18/repo61/edit/main/Jenkinsfile'
+ url: 'https://github.com/SinchanaS18/repo61.git'
  }
  }
    stage('Build Application') {

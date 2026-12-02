@@ -21,33 +21,26 @@ pipeline {
             }
         }
 
-        stage('Push Docker Image') {
-            steps {
-                withCredentials([usernamePassword(
-                    credentialsId: 'dockerhub_credentials',
-                    usernameVariable: 'DOCKER_USER',
-                    passwordVariable: 'DOCKER_PASS'
-                )]) {
-    powershell '''
-        Write-Host "Docker username: $env:DOCKER_USER"
-        Write-Host "Password received: $([bool]$env:DOCKER_PASS)"
-        Write-Host "Password length: $($env:DOCKER_PASS.Length)"
-    '''
-
-   
-                    powershell '''
-                        $env:DOCKER_PASS | docker login --username $env:DOCKER_USER --password-stdin
-                        if ($LASTEXITCODE -ne 0) {
-                            exit 1
-                        }
-                    '''
-
-                    bat 'docker push %DOCKER_IMAGE%:latest'
-
-                    powershell 'docker logout'
-                }
-            }
+       
+stage('Push Docker Image') {
+    steps {
+        withCredentials([usernamePassword(
+            credentialsId: 'dockerhub_credentials',
+            usernameVariable: 'DOCKER_USER',
+            passwordVariable: 'DOCKER_PASS'
+        )]) {
+            bat '''
+                @echo off
+                echo %DOCKER_PASS% | docker login -u "%DOCKER_USER%" --password-stdin
+                if errorlevel 1 exit /b 1
+                docker push %DOCKER_IMAGE%:latest
+                if errorlevel 1 exit /b 1
+                docker logout
+            '''
         }
+    }
+}
+
     }
 
     post {

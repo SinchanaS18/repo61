@@ -27,7 +27,7 @@ pipeline {
                     credentialsId: 'dockerhub_credentials',
                     usernameVariable: 'DOCKER_USER',
                     passwordVariable: 'DOCKER_PASS'
-                )]) {{
+                )]) {
     powershell '''
         Write-Host "Docker username: $env:DOCKER_USER"
         Write-Host "Password received: $([bool]$env:DOCKER_PASS)"
